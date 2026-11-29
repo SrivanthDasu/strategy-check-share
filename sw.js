@@ -1,4 +1,4 @@
-const CACHE = 'strategy-check-v1';
+const CACHE = 'strategy-check-v2';
 const FILES = ['./', './index.html', './style.css', './app.js', './share.mjs', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(Promise.all([

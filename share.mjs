@@ -52,8 +52,8 @@ export async function submitIssue(repo, token, payload, fetcher = fetch) {
   }
   if (response.status !== 201) throw new Error(`GitHub could not confirm submission (${response.status}). Check the token’s repository and Issues permission.`);
   const issue = await response.json();
-  const expected = `https://github.com/${validRepo}/issues/`;
-  if (typeof issue.html_url !== 'string' || !issue.html_url.startsWith(expected) || !/^\d+$/.test(issue.html_url.slice(expected.length))) {
+  const expected = `https://github.com/${validRepo}/issues/`.toLowerCase();
+  if (typeof issue.html_url !== 'string' || !issue.html_url.toLowerCase().startsWith(expected) || !/^\d+$/.test(issue.html_url.slice(expected.length))) {
     throw new Error('Unexpected confirmation. Check your private inbox before retrying.');
   }
   return issue.html_url;
