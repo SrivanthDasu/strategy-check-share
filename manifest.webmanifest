@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Check Strategy",
+  "short_name": "Check Strategy",
+  "description": "Private intake for evidence-based trading strategy research.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f3ec",
+  "theme_color": "#123b39",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {"title": "title", "text": "text", "url": "url"}
+  }
+}

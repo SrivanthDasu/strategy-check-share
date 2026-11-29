@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b39">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Check Strategy</title>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">↗</span><span>CHECK STRATEGY</span><span class="pill">Research only</span></header>
+  <main>
+    <p class="eyebrow">SAVE THE CLAIM. CHECK THE EVIDENCE.</p>
+    <h1>A reel is a claim.<br>Let’s test it.</h1>
+    <p class="intro">Share an Instagram reel here. Your private review checks the source, pins down the rules, and tests what can actually be reproduced.</p>
+    <section class="card" aria-labelledby="queue-heading">
+      <h2 id="queue-heading">Send a strategy</h2>
+      <label for="reel">Instagram reel link</label>
+      <input id="reel" type="url" placeholder="https://www.instagram.com/reel/…" autocomplete="off" spellcheck="false">
+      <label for="notes">Anything to check? <span class="muted">Optional</span></label>
+      <textarea id="notes" rows="2" maxlength="3000" placeholder="For example: does the claim include fees?"></textarea>
+      <button id="queue" type="button">Queue private review <span aria-hidden="true">→</span></button>
+      <p id="status" role="status" aria-live="polite">Set your private inbox below, then share a reel.</p>
+      <a id="result" hidden rel="noreferrer">Open your submission</a>
+    </section>
+    <section class="steps" aria-label="What the review contains">
+      <article><span>01</span><h2>Source check</h2><p>Real market, replay, or simulation? Missing rules stay missing.</p></article>
+      <article><span>02</span><h2>Honest testing</h2><p>Frozen rules, later-period evaluation, costs, and uncertainty.</p></article>
+      <article><span>03</span><h2>Every trade</h2><p>Entry, exit, size, fees, profit or loss, and the data behind it.</p></article>
+    </section>
+    <details class="card settings" open>
+      <summary>Connect your private inbox</summary>
+      <p>Use your private GitHub repository. Submissions and results stay there. This page does not place trades.</p>
+      <label for="repo">Repository <span class="muted">owner/name</span></label>
+      <input id="repo" placeholder="your-name/your-private-repository" autocomplete="off" spellcheck="false">
+      <p class="small">Without a token, the button opens a filled-in GitHub issue. Tap <strong>Create</strong> there to send it.</p>
+      <details>
+        <summary>Optional: submit directly</summary>
+        <p class="small">On GitHub, create a fine-grained token limited to this repository with <strong>Issues: read and write</strong>. Do not use a trading key or a broad account token. It is sent only to api.github.com.</p>
+        <label for="token">Fine-grained GitHub token</label>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <label class="check"><input id="remember" type="checkbox">Remember this Issues-only token in this browser on my phone</label>
+        <label class="check"><input id="auto" type="checkbox">Queue shared reels automatically when connected</label>
+        <p class="small">Remembering the token enables automatic submission from new share windows. It is stored in this browser until you forget the connection. Leave it off on a shared device.</p>
+      </details>
+      <button id="save" class="secondary" type="button">Save inbox settings</button>
+      <button id="disconnect" class="text-button" type="button">Forget connection</button>
+    </details>
+    <section class="install card">
+      <h2>Add it to Android’s Share menu</h2>
+      <p>Open this page in Chrome → menu → <strong>Install app</strong> (or Add to Home screen → Install). Then Instagram → Share → More → <strong>Check Strategy</strong>. A home-screen bookmark alone does not register a share target.</p>
+      <p class="small">Links can queue while your computer is off. The Codex reviewer needs your computer awake, online, and the desktop app running. It checks hourly. A blocked or incomplete reel gets an explanation rather than invented trades.</p>
+    </section>
+    <footer>No guaranteed returns. Historical simulations do not prove real fills or future profits.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
