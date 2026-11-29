@@ -52,6 +52,9 @@ export async function submitIssue(repo, token, payload, fetcher = fetch) {
   }
   if (response.status !== 201) throw new Error(`GitHub could not confirm submission (${response.status}). Check the token’s repository and Issues permission.`);
   const issue = await response.json();
+  if (String(issue.user?.login || '').toLowerCase() !== validRepo.split('/')[0].toLowerCase()) {
+    throw new Error('The issue was created under a different GitHub account. This inbox accepts repository-owner submissions; reconnect as the repository owner.');
+  }
   const expected = `https://github.com/${validRepo}/issues/`.toLowerCase();
   if (typeof issue.html_url !== 'string' || !issue.html_url.toLowerCase().startsWith(expected) || !/^\d+$/.test(issue.html_url.slice(expected.length))) {
     throw new Error('Unexpected confirmation. Check your private inbox before retrying.');
